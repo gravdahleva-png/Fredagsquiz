@@ -1,37 +1,46 @@
-
 <!DOCTYPE html>
 <html lang="no">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fredagsquiz</title>
+<title>Fredagsquizzz</title>
+
 <style>
 :root {
   --border: #d7dfec;
   --answerbg: #e5eee6;
   --primary: #254D39;
+  --christmasred: #8B2635;
 }
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background:
-    linear-gradient(rgba(15,20,35,0.55),rgba(15,20,35,0.55)),
+    linear-gradient(
+      rgba(15,20,35,0.55),
+      rgba(15,20,35,0.55)
+    ),
     url("quizimage.jpeg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
 }
+
 .wrap {
   max-width: 900px;
   margin: auto;
   padding: 20px;
 }
+
 .quiztitle {
   font-size: 3rem;
-  margin-bottom: 5px;
+  margin-top: 15px;
+  margin-bottom: 8px;
   color: white;
   text-shadow: 0 3px 12px rgba(0,0,0,0.6);
 }
+
 .quizinfo {
   color: white;
   opacity: .95;
@@ -39,30 +48,41 @@ body {
   margin-bottom: 25px;
   text-shadow: 0 2px 8px rgba(0,0,0,0.6);
 }
+
 .showall {
-background: #8B2635;
+  display: inline-block;
+  background: var(--christmasred);
   color: white;
-  border: none;
+  border: 1px solid rgba(255,255,255,0.5);
   padding: 12px 18px;
   border-radius: 8px;
   cursor: pointer;
   font-size: 16px;
   margin-bottom: 20px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
 }
+
+.showall:hover {
+  background: #A33242;
+}
+
 details {
-  background: rgba(255,224,178,0.94);
+  background: rgba(255,255,255,0.94);
   backdrop-filter: blur(5px);
   border-radius: 10px;
   margin-bottom: 10px;
   padding: 5px;
-  border: 1px solid rgba(255,255,255,.3);
-  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
 }
+
 summary {
   font-weight: bold;
   cursor: pointer;
   padding: 10px;
+  color: #202820;
 }
+
 .nr {
   display: inline-flex;
   width: 28px;
@@ -76,22 +96,45 @@ summary {
   font-size: 14px;
   font-weight: bold;
 }
+
 .answer {
   padding: 12px;
   background: var(--answerbg);
   border-radius: 0 0 8px 8px;
+  color: #202820;
 }
+
 details[open] .answer {
   animation: fade .3s ease;
 }
+
 @keyframes fade {
-  from { opacity: 0; transform: translateY(-5px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .quiztitle {
+    font-size: 2.4rem;
+  }
+
+  .wrap {
+    padding: 14px;
+  }
 }
 </style>
 </head>
+
 <body>
 <div class="wrap">
+
+<h1 class="quiztitle">Fredagsquizzz</h1>
 
 <p class="quizinfo">
 Klikk på spørsmålene for å vise svar
@@ -143,7 +186,8 @@ Klikk på spørsmålene for å vise svar
 
 <script>
 function showAll() {
-  document.querySelectorAll("details").forEach(d => d.open = true);
+  document.querySelectorAll("details")
+    .forEach(d => d.open = true);
 }
 </script>
 
