@@ -1,16 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="no">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fredagsquizzz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fredagsquizzz – Jul</title>
 
 <style>
 :root {
-  --border: #d7dfec;
-  --answerbg: #e5eee6;
-  --primary: #254D39;
-  --christmasred: #8B2635;
+  --red: #941f2b;
+  --green: #164734;
+  --gold: #d9b66f;
+  --cream: #fffaf0;
+  --answerbg: #e0eddf;
 }
 
 body {
@@ -18,13 +20,14 @@ body {
   font-family: Arial, sans-serif;
   background:
     linear-gradient(
-      rgba(15,20,35,0.55),
-      rgba(15,20,35,0.55)
+      rgba(12,40,29,0.65),
+      rgba(65,12,22,0.65)
     ),
-    url("quizimage.jpeg");
+    url("./quizimage.jpeg");
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
+  min-height: 100vh;
 }
 
 .wrap {
@@ -34,62 +37,83 @@ body {
 }
 
 .quiztitle {
-  font-size: 3rem;
-  margin-top: 15px;
+  font-size: clamp(2rem, 6vw, 3.5rem);
   margin-bottom: 8px;
-  color: white;
-  text-shadow: 0 3px 12px rgba(0,0,0,0.6);
+  color: #fff5d6;
+  text-align: center;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.7);
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--gold);
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  margin: 10px 0 20px;
 }
 
 .quizinfo {
   color: white;
-  opacity: .95;
-  margin-top: 0;
-  margin-bottom: 25px;
-  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.decoration {
+  text-align: center;
+  color: var(--gold);
+  font-size: 24px;
+  letter-spacing: 12px;
+  margin: 15px 0;
 }
 
 .showall {
-  display: inline-block;
-  background: var(--christmasred);
+  display: block;
+  background: var(--red);
   color: white;
-  border: 1px solid rgba(255,255,255,0.5);
-  padding: 12px 18px;
+  border: 2px solid var(--gold);
+  padding: 12px 24px;
   border-radius: 8px;
   cursor: pointer;
   font-size: 16px;
-  margin-bottom: 20px;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  font-weight: bold;
+  margin: 0 auto 25px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
 }
 
 .showall:hover {
-  background: #A33242;
+  background: #b52a39;
 }
 
 details {
-  background: rgba(255,255,255,0.94);
-  backdrop-filter: blur(5px);
+  background: var(--cream);
   border-radius: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   padding: 5px;
-  border: 1px solid rgba(255,255,255,0.3);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border: 1px solid var(--gold);
+  border-left: 5px solid var(--red);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+details:nth-of-type(even) {
+  border-left-color: var(--green);
 }
 
 summary {
+  color: #263b30;
   font-weight: bold;
   cursor: pointer;
-  padding: 10px;
-  color: #202820;
+  padding: 12px 10px;
+  line-height: 1.5;
 }
 
 .nr {
   display: inline-flex;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: var(--primary);
+  background: var(--red);
   color: white;
+  border: 1px solid var(--gold);
   align-items: center;
   justify-content: center;
   margin-right: 10px;
@@ -97,11 +121,18 @@ summary {
   font-weight: bold;
 }
 
+details:nth-of-type(even) .nr {
+  background: var(--green);
+}
+
 .answer {
-  padding: 12px;
+  padding: 15px;
   background: var(--answerbg);
+  color: var(--green);
+  font-size: 17px;
+  font-weight: bold;
   border-radius: 0 0 8px 8px;
-  color: #202820;
+  border-top: 1px solid #b8cdb5;
 }
 
 details[open] .answer {
@@ -119,14 +150,13 @@ details[open] .answer {
   }
 }
 
-@media (max-width: 600px) {
-  .quiztitle {
-    font-size: 2.4rem;
-  }
-
-  .wrap {
-    padding: 14px;
-  }
+.footer {
+  text-align: center;
+  color: #fff5d6;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 25px 0;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
 }
 </style>
 </head>
@@ -134,66 +164,148 @@ details[open] .answer {
 <body>
 <div class="wrap">
 
-<h1 class="quiztitle">Fredagsquizzz</h1>
+  <div class="decoration">✦ ❄ ✦ ❄ ✦</div>
 
-<p class="quizinfo">
-Klikk på spørsmålene for å vise svar
-</p>
+  <h1 class="quiztitle">🎄 Fredagsquizzz 🎄</h1>
+  <p class="quizinfo">20 spørsmål – klikk på spørsmålene for å vise svar</p>
 
-<button class="showall" onclick="showAll()">Vis alle svar</button>
+  <button class="showall" id="showall" onclick="showAll()">
+    Vis alle svar
+  </button>
 
-<details><summary><span class="nr">1</span>Hva er opprinnelsen til uttrykket «hele sulamitten»?</summary><div class="answer">Fra Høysangen i Bibelen, der en kvinne heter Sulamit. I kristen tradisjon symboliserer hun hele menigheten – derav uttrykket «hele sulamitten».</div></details>
+  <details>
+    <summary><span class="nr">1</span>I hvilken julekalenderserie har Oscar Bobbs mor, Turid Gunnes, en viktig rolle?</summary>
+    <div class="answer">Jul i Svingen</div>
+  </details>
 
-<details><summary><span class="nr">2</span>Hva er en hemidemisemiquaver?</summary><div class="answer">En sekstifiredelsnote (1/64-note) i musikknotasjon.</div></details>
+  <details>
+    <summary><span class="nr">2</span>Hva heter Europas yngste konge?</summary>
+    <div class="answer">Haakon VIII</div>
+  </details>
 
-<details><summary><span class="nr">3</span>Hva er spesielt med gatenumrene i Boston?</summary><div class="answer">De fungerer i hovedsak som i europeiske byer og følger ikke kvartalsnummerering slik mange andre store amerikanske byer gjør.</div></details>
+  <details>
+    <summary><span class="nr">3</span>Hva slags frukter er satsuma, tangerin, pomelo og kumkvat?</summary>
+    <div class="answer">Sitrusfrukter</div>
+  </details>
 
-<details><summary><span class="nr">4</span>Hvilket blokkbasert videospill ble lansert av det svenske selskapet Mojang i 2011?</summary><div class="answer">Minecraft</div></details>
+  <details>
+    <summary><span class="nr">4</span>Hvilken barne-TV-karakter deler navn med Sør-Amerikas eneste bjørneart?</summary>
+    <div class="answer">Brillebjørn</div>
+  </details>
 
-<details><summary><span class="nr">5</span>Hvilken britisk artist fikk sitt gjennombrudd i 2003 med sangen «The Closest Thing to Crazy»?</summary><div class="answer">Katie Melua</div></details>
+  <details>
+    <summary><span class="nr">5</span>Hva er en rognkjeks?</summary>
+    <div class="answer">En fisk</div>
+  </details>
 
-<details><summary><span class="nr">6</span>I hvilken kommune ligger Trondheim lufthavn Værnes?</summary><div class="answer">Stjørdal</div></details>
+  <details>
+    <summary><span class="nr">6</span>Hvilken roman- og filmkarakter er kjæreste med Jane Porter?</summary>
+    <div class="answer">Tarzan</div>
+  </details>
 
-<details><summary><span class="nr">7</span>Hvilken figur finnes i logoen til Snapchat?</summary><div class="answer">Et spøkelse</div></details>
+  <details>
+    <summary><span class="nr">7</span>Hvilken norsk fotballspiller ble seriemester i Norge i 2019, Tyskland i 2020, Spania i 2022 og i Frankrike i 2026?</summary>
+    <div class="answer">Ingrid Syrstad Engen</div>
+  </details>
 
-<details><summary><span class="nr">8</span>Hvilken enhet for lysstyrke inngår i SI-systemet?</summary><div class="answer">Candela</div></details>
+  <details>
+    <summary><span class="nr">8</span>Hvor stor andel av solsystemets masse står Solen for?</summary>
+    <div class="answer">99,9 prosent</div>
+  </details>
 
-<details><summary><span class="nr">9</span>Hva er den største av de greske øyene?</summary><div class="answer">Kreta</div></details>
+  <details>
+    <summary><span class="nr">9</span>Lyngdal, Andøy, Moskenes, Senja og Orkland inneholder hvert sitt tettsted med samme korte navn. Hvilket?</summary>
+    <div class="answer">Å</div>
+  </details>
 
-<details><summary><span class="nr">10</span>Nevn fire av Fjodor Dostojevskijs store romaner. Ett poeng for hver.</summary><div class="answer">Idioten, Forbrytelse og straff, Brødrene Karamasov og De besatte.</div></details>
+  <details>
+    <summary><span class="nr">10</span>Hvem fikk sin første Oscar-nominasjon da hun som tolvåring spilte prostituert i «Taxi Driver»?</summary>
+    <div class="answer">Jodie Foster</div>
+  </details>
 
-<details><summary><span class="nr">11</span>Hva er forskjellen på et spiderweb og et cobweb?</summary><div class="answer">Et spiderweb er et edderkoppnett, mens cobweb vanligvis brukes om et gammelt eller forlatt edderkoppnett.</div></details>
+  <details>
+    <summary><span class="nr">11</span>Hvilken drikk inntar vinneren av billøpet Indianapolis 500 på pallen?</summary>
+    <div class="answer">Melk</div>
+  </details>
 
-<details><summary><span class="nr">12</span>Hvor kommer ordet «cobweb» fra?</summary><div class="answer">Fra eldre engelsk, der «cob» kunne brukes om edderkopp, fra ordet «attercop».</div></details>
+  <details>
+    <summary><span class="nr">12</span>Hvilket latinsk begrep brukes om å starte en fortelling midt i handlingen?</summary>
+    <div class="answer">In medias res</div>
+  </details>
 
-<details><summary><span class="nr">13</span>Hvilken ny tittel har Denzel Washington fått?</summary><div class="answer">Han har fått autorisasjon til å virke som predikant (licensed minister).</div></details>
+  <details>
+    <summary><span class="nr">13</span>I hvilket selskap har Oljefondet sin mest verdifulle aksjepost?</summary>
+    <div class="answer">Nvidia</div>
+  </details>
 
-<details><summary><span class="nr">14</span>Hvilket land er verdens største produsent av appelsiner?</summary><div class="answer">Brasil</div></details>
+  <details>
+    <summary><span class="nr">14</span>Hva er de to hovedelementene i den engelske matretten bangers and mash?</summary>
+    <div class="answer">Pølse og potetstappe</div>
+  </details>
 
-<details><summary><span class="nr">15</span>Hvilket land kommer Paddington-bjørnen fra?</summary><div class="answer">Peru</div></details>
+  <details>
+    <summary><span class="nr">15</span>I 1906 forsvant én bokstav ut av det offisielle navnet til København. Hvordan ble navnet skrevet før dette?</summary>
+    <div class="answer">Kjøbenhavn</div>
+  </details>
 
-<details><summary><span class="nr">16</span>Hvilket flyselskap er Europas største målt i antall passasjerer?</summary><div class="answer">Ryanair</div></details>
+  <details>
+    <summary><span class="nr">16</span>Hvilket økonomisk begrep ble kåret til årets ord i 2022?</summary>
+    <div class="answer">Krympflasjon</div>
+  </details>
 
-<details><summary><span class="nr">17</span>Hva heter prisene som deles ut årlig av British Academy of Film and Television Arts?</summary><div class="answer">BAFTA-prisene</div></details>
+  <details>
+    <summary><span class="nr">17</span>I hvilken avis jobbet reporterne Woodward og Bernstein da de i 1972 avslørte Watergate-saken?</summary>
+    <div class="answer">The Washington Post</div>
+  </details>
 
-<details><summary><span class="nr">18</span>Hva het handelsavtalen mellom Canada, USA og Mexico som ble erstattet under Trump?</summary><div class="answer">NAFTA (North American Free Trade Agreement)</div></details>
+  <details>
+    <summary><span class="nr">18</span>Hva kalles en tekstilsylinder som man putter hendene inn i for å holde varmen?</summary>
+    <div class="answer">Muffe</div>
+  </details>
 
-<details><summary><span class="nr">19</span>Italias dronning fra 1878 til 1900 har gitt navn til en pizza. Hvilket navn?</summary><div class="answer">Margherita</div></details>
+  <details>
+    <summary><span class="nr">19</span>Gymnastikk kommer av «gymnos», som viser til en treningsregel i antikkens Hellas. Hva betyr gymnos?</summary>
+    <div class="answer">Naken (utøverne måtte være nakne)</div>
+  </details>
 
-<details><summary><span class="nr">20</span>Hvem er Sveriges statsminister?</summary><div class="answer">Ulf Kristersson</div></details>
+  <details>
+    <summary><span class="nr">20</span>Hvilket selskap sto bak flipptelefonen Razr V3, som var en bestselger på 00-tallet?</summary>
+    <div class="answer">Motorola</div>
+  </details>
+
+  <div class="decoration">✦ ❄ ✦ ❄ ✦</div>
+
+  <div class="footer">🎅 God adventstid! 🎄</div>
 
 </div>
 
 <script>
 function showAll() {
-  document.querySelectorAll("details")
-    .forEach(d => d.open = true);
+  const questions = [...document.querySelectorAll("details")];
+  const allOpen = questions.every(d => d.open);
+
+  questions.forEach(d => d.open = !allOpen);
+  updateButton();
 }
+
+function updateButton() {
+  const questions = [...document.querySelectorAll("details")];
+  const allOpen = questions.every(d => d.open);
+
+  document.getElementById("showall").textContent =
+    allOpen ? "Skjul alle svar" : "Vis alle svar";
+}
+
+document.querySelectorAll("details").forEach(d => {
+  d.addEventListener("toggle", updateButton);
+});
 </script>
 
-<!-- GoatCounter: besøksstatistikk -->
-<script data-goatcounter="https://peva.goatcounter.com/count"
-        async src="https://gc.zgo.at/count.js"></script>
+<script
+  data-goatcounter="https://peva.goatcounter.com/count"
+  async
+  src="https://gc.zgo.at/count.js">
+</script>
 
 </body>
 </html>
